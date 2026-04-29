@@ -291,6 +291,7 @@ def main() -> None:
                         "pages": markdown_pages,
                         "full_md": final_md,
                     }
+                    st.session_state["refresh_saved"] = True
 
                 st.markdown('<div class="section-divider"></div>', unsafe_allow_html=True)
                 st.subheader("Full Markdown")
@@ -314,6 +315,9 @@ def main() -> None:
                     st.session_state["auto_download"] = True
             finally:
                 st.session_state["is_converting"] = False
+
+    if st.session_state.pop("refresh_saved", False):
+        st.rerun()
 
     last_pages = st.session_state.get("last_pages_md", [])
     last_images = st.session_state.get("last_pages_img", [])
